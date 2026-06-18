@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.routes.js";
 import protect from "./middleware/auth.middleware.js";
 import watchlistRoutes from "./routes/watchlist.routes.js";
 import stockRoutes from "./routes/stock.routes.js";
+import portfolioRoutes from "./routes/portfolio.routes.js";
 
 
 dotenv.config();
@@ -44,6 +45,7 @@ app.get("/api/protected", protect, (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/watchlist", watchlistRoutes);
 app.use("/api/stocks", stockRoutes);
+app.use("/api/portfolio", portfolioRoutes);
 
 
 /* ---------- SERVER ---------- */

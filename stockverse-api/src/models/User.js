@@ -26,6 +26,31 @@ const userSchema = new mongoose.Schema(
       type: [String], // stock symbols like ["AAPL", "TSLA"]
       default: [],
     },
+
+    cashBalance: {
+      type: Number,
+      default: 100000,
+    },
+
+    holdings: [
+      {
+        symbol: {
+          type: String,
+          required: true,
+          uppercase: true,
+        },
+        quantity: {
+          type: Number,
+          required: true,
+          default: 0,
+        },
+        avgPrice: {
+          type: Number,
+          required: true,
+          default: 0,
+        },
+      },
+    ],
   },
   {
     timestamps: true, // adds createdAt & updatedAt
